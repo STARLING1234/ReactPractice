@@ -1,0 +1,88 @@
+// ================= VARIABLES =================
+@footer-bg-light: #f5f5f7;
+@footer-text-light: #6e6e73;
+@footer-link-hover-light: #1d1d1f;
+
+@footer-bg-dark: #161617;
+@footer-text-dark: #86868b;
+@footer-link-hover-dark: #f5f5f7;
+
+// ================= STRUCTURAL LAYOUT =================
+.footer {
+  background: @footer-bg-light;
+  color: @footer-text-light;
+  padding: 24px 80px;
+  font-family: "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  transition: background 0.3s ease, color 0.3s ease;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1150px;
+    margin: 0 auto;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-left p {
+    margin: 0;
+    letter-spacing: -0.1px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+
+    a {
+      color: @footer-text-light;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: @footer-link-hover-light;
+      }
+    }
+  }
+}
+
+// ================= DARK MODE OVERRIDE =================
+body.dark {
+  .footer {
+    background: @footer-bg-dark;
+    color: @footer-text-dark;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    .footer-links {
+      a {
+        color: @footer-text-dark;
+
+        &:hover {
+          color: @footer-link-hover-dark;
+        }
+      }
+    }
+  }
+}
+
+// ================= RESPONSIVE =================
+@media (max-width: 768px) {
+  .footer {
+    padding: 24px 20px;
+
+    .footer-container {
+      flex-direction: column-reverse;
+      text-align: center;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .footer-links {
+      justify-content: center;
+      gap: 12px;
+    }
+  }
+}

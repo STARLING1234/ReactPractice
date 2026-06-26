@@ -1,0 +1,50 @@
+$black-color: #000;
+$crimson-color: crimson;
+
+@mixin center($direction:column,$justify:center,$align:center){
+    display: flex;
+    justify-content: $justify;
+    align-items: $align;
+    flex-direction: $direction;
+}
+
+.Sass{
+    width: 100%;
+    height: 100vh;
+    @include center();
+
+    form{
+        width: 300px;
+        height: auto;
+        border: 1px solid $black-color;
+        @include center();
+
+        input{
+            padding:10px;
+            margin:10px;
+            text-align: center;
+            &:focus{
+                outline:none;
+            }
+        }
+
+        button{
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+            background-color: $black-color;
+            color: teal;
+
+            &:hover{
+                background-color: $crimson-color;
+                color: white;
+                transition: all 0.5s ease;
+                cursor: pointer;
+            }
+        }
+
+        .sass-form-title{
+            background: transparent;
+        }
+    }
+}

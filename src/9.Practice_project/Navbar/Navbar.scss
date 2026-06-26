@@ -1,0 +1,58 @@
+$font-family: "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+@mixin flex-center($justify: center, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+.navbar {
+  height: 50px;
+  width: 100%;
+  background: #fafafc;
+  border-bottom: 1px solid #e5e5e7;
+  transition: background 0.3s ease;
+
+  .nav-container {
+    height: 100%;
+    width: 70%;
+    margin: auto;
+    @include flex-center(space-around, center);
+    flex-wrap: wrap;
+
+    .nav-contents {
+      font-size: 14px;
+      color: #525252;
+      font-family: $font-family;
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #000000;
+      }
+      
+      &.theme-toggle {
+        font-size: 18px;
+        color: #0071e3;
+      }
+    }
+  }
+}
+
+// Global Dark Mode targeting Navbar
+body.dark {
+  .navbar {
+    background: #161617;
+    border-bottom: 1px solid #2d2d2f;
+    
+    .nav-container {
+      .nav-contents {
+        color: #cecece;
+        
+        &:hover {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+}

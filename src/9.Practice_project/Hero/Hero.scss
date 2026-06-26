@@ -1,0 +1,246 @@
+// ================= VARIABLES =================
+
+$primary-color: #ffffff;
+$secondary-color: #2997ff;
+$text-light: #c7c7cc;
+$bg-dark: #000000;
+
+$font-family: "SF Pro Display", "Helvetica Neue",
+  Helvetica, Arial, sans-serif;
+
+$transition: 0.3s ease;
+
+
+// ================= MIXINS =================
+
+@mixin flex-center($direction: column) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: $direction;
+}
+
+@mixin button-style($bg, $color, $border) {
+  padding: 14px 28px;
+  border-radius: 40px;
+  border: $border;
+  background: $bg;
+  color: $color;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-3px);
+    opacity: 0.95;
+  }
+}
+
+
+// ================= HERO SECTION =================
+
+body.dark {
+  .hero {
+    background-color: #000000;
+    
+    .hero-content {
+      h1, h3 {
+        color: #ffffff; /* Assures maximum brightness on ultra-dark backdrops */
+      }
+    }
+  }
+}
+
+.hero {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+
+  background-image: url("https://www.apple.com/v/iphone/home/by/images/overview/hero/hero_iphone16pro__erw9alves2qa_large.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  font-family: $font-family;
+
+  @include flex-center();
+
+  // Dark overlay
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.35),
+      rgba(0, 0, 0, 0.65)
+    );
+    z-index: 1;
+  }
+
+  // Bottom blur glow
+  .hero-gradient {
+    position: absolute;
+    bottom: -100px;
+    width: 100%;
+    height: 250px;
+    background: radial-gradient(
+      circle,
+      rgba(41, 151, 255, 0.25),
+      transparent 70%
+    );
+    filter: blur(40px);
+    z-index: 1;
+  }
+
+  // ================= CONTENT =================
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: -180px;
+    animation: fadeUp 1.2s ease;
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: $primary-color;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: 82px;
+      font-weight: 700;
+      color: $primary-color;
+      letter-spacing: -2px;
+      text-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    h3 {
+      margin-top: 18px;
+      font-size: 30px;
+      line-height: 1.5;
+      font-weight: 400;
+      color: $primary-color;
+    }
+
+    // ================= BUTTONS =================
+
+    .hero-buttons {
+      margin-top: 38px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+
+      .learn-btn {
+        @include button-style(
+          $secondary-color,
+          $primary-color,
+          none
+        );
+
+        box-shadow: 0 10px 25px rgba(41, 151, 255, 0.35);
+
+        &:hover {
+          background: #1483e6;
+        }
+      }
+
+      .buy-btn {
+        @include button-style(
+          transparent,
+          $primary-color,
+          1px solid rgba(255, 255, 255, 0.4)
+        );
+
+        backdrop-filter: blur(10px);
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.12);
+        }
+      }
+    }
+
+    // ================= TEXT =================
+
+    .hero-text {
+      margin-top: 28px;
+      color: $text-light;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+    }
+  }
+}
+
+
+// ================= ANIMATION =================
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+// ================= RESPONSIVE =================
+
+@media (max-width: 992px) {
+  .hero {
+    .hero-content {
+      margin-top: -120px;
+
+      h1 {
+        font-size: 60px;
+      }
+
+      h3 {
+        font-size: 24px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    background-position: center;
+
+    .hero-content {
+      padding: 0 20px;
+      margin-top: -80px;
+
+      h1 {
+        font-size: 42px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+
+        button {
+          width: 220px;
+        }
+      }
+
+      .hero-text {
+        font-size: 15px;
+      }
+    }
+  }
+}
